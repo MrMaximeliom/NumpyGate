@@ -1,9 +1,28 @@
 import numpy as np
-from multi_dimensional import multi_dimensional_arrays
-from reshape_arrays import reshape_arrays
-from slicing import slicing_arrays
-from arithmetic import arithmetic_operations
+from math import sqrt
 def main():
+    """
+    Demonstrates the differences between Python lists and NumPy arrays,
+    and showcases various NumPy array operations and data type conversions.
+    
+    This function illustrates:
+    - The difference between list multiplication (repetition) vs NumPy array 
+      multiplication (element-wise operation)
+    - Creating NumPy arrays with specified data types (dtype)
+    - Inspecting array memory usage via itemsize and nbytes properties
+    - Converting NumPy arrays between different data types using astype()
+    
+    Key demonstrations:
+    1. Python list multiplication repeats the list; NumPy performs 
+       element-wise multiplication
+    2. NumPy arrays support efficient mathematical operations on all elements
+    3. Data types can be explicitly defined when creating arrays
+    4. Memory consumption can be queried at both element and array levels
+    5. Type conversion between NumPy arrays is straightforward using astype()
+    
+    Returns:
+        None (prints output to console)
+    """
     print("Hello from numpygate!")
     # normal arrays in python goes like below:
     my_list = [1,2,3,4,5,6,7,8,9]
@@ -33,24 +52,61 @@ def main():
 
     print("Converted numpy array to int32: ",numpy_converted_array) 
 
+    # Create a range of numbers
+    array_range = [x for x in range(40)]
+
+    # Access elements with square brackets, not parentheses
+
+    # If you need powered numbers
+    powered_numbers = [x**2 for x in range(40)]
+    print("Array range:", array_range)
+
+def entry_point():
+    try:
+        number_of_lessons = 8   
+        while True:
+            number = int(input(f"Enter lesson number (1-{number_of_lessons}):"))
+            if(number == 1):
+                print("Main Entry Point:\n")
+                main()
+            elif(number == 2):
+                print("Multidimensional arrays in Numpy:\n")
+                from multi_dimensional import multi_dimensional_arrays
+                multi_dimensional_arrays()
+            elif(number == 3):
+                print("Reshape arrays in Numpy:\n")
+                from reshape_arrays import reshape_arrays
+                reshape_arrays()
+            elif(number == 4):
+                print("Slicing arrays in Numpy:\n")
+                from slicing import slicing_arrays
+                slicing_arrays()
+            elif(number == 5):
+                print("Arithmetic Operations in Numpy:\n")
+                from arithmetic import arithmetic_operations
+                arithmetic_operations()
+            elif(number == 6):
+                print("Broadcasting in Numpy:\n")
+                from broadcasting import broadcasting_demo,multiplication_table
+                broadcasting_demo()
+                multiplication_table()
+            elif(number == 7):
+                print("Useful Functions in Numpy:\n")
+                from UsefulFunctions import usefulFunctions
+                usefulFunctions()
+            elif(number == 8):
+                print("Aggregate Functions in Numpy:\n")
+                from aggregate_functions import aggregate_functions
+                aggregate_functions()
+            elif(number < 1 or number > number_of_lessons):
+                print("Exiting the program. Goodbye!")
+                break
+    except(ValueError):
+        print("Please enter a valid integer between 1 and 8.")
+  
+
    
 if __name__ == "__main__":
-    try:
-        number = int(input("Enter lesson number (1-6):"))
-        if(number == 1):
-            main()
-        elif(number == 2):
-            multi_dimensional_arrays()
-        elif(number == 3):
-            reshape_arrays()
-        elif(number == 4):
-            slicing_arrays()
-        elif(number == 5):
-            arithmetic_operations()
-        elif(number == 6):
-            from broadcasting import broadcasting_demo,multiplication_table
-            broadcasting_demo()
-            multiplication_table()
-    except(ValueError):
-        print("Please enter a valid integer between 1 and 3.")
-  
+    entry_point()
+
+
